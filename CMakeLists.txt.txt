@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.10)
+project(AttendanceSystem LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Include current dir for json.hpp
+include_directories(${CMAKE_CURRENT_SOURCE_DIR})
+
+# Find SQLite
+find_package(SQLite3 REQUIRED)
+
+add_executable(attendance 
+    main.cpp 
+    User.cpp 
+    AcademicCalendar.cpp 
+    AttendanceSystem.cpp
+)
+
+target_link_libraries(attendance SQLite::SQLite3 pthread dl)
